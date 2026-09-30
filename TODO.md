@@ -18,11 +18,14 @@
 
 ## 0-1 Repository確認
 
-* [ ] リポジトリ構成を確認
-* [ ] PROJECT_SPEC.mdを確認
-* [ ] AGENTS.mdを確認
-* [ ] TODO.mdを確認
-* [ ] Git状態を確認
+* [x] リポジトリ構成を確認
+* [x] PROJECT_SPEC.mdを確認
+* [x] AGENTS.mdを確認
+* [x] TODO.mdを確認
+* [x] Git状態を確認
+* [ ] 開発環境の起動を確認
+
+現状は仕様・管理ファイルのみで、Frontend / Backend の実行環境がないため、起動確認は未実施。
 
 完了条件：
 
