@@ -23,9 +23,9 @@
 * [x] AGENTS.mdを確認
 * [x] TODO.mdを確認
 * [x] Git状態を確認
-* [ ] 開発環境の起動を確認
+* [x] 開発環境の起動を確認
 
-現状は仕様・管理ファイルのみで、Frontend / Backend の実行環境がないため、起動確認は未実施。
+Next.jsとFastAPIの起動、およびBackend health endpointへの接続を確認済み。
 
 完了条件：
 
@@ -55,10 +55,10 @@ shiropro-ai/
 └─ README.md
 ```
 
-* [ ] フォルダ構成作成
-* [ ] `.gitignore`作成
-* [ ] `.env.example`作成
-* [ ] README初期作成
+* [x] フォルダ構成作成
+* [x] `.gitignore`作成
+* [x] `.env.example`作成
+* [x] README初期作成
 
 ---
 
@@ -66,10 +66,10 @@ shiropro-ai/
 
 ## 1-1 Next.js
 
-* [ ] Next.jsプロジェクト作成
-* [ ] TypeScript設定
-* [ ] ESLint設定
-* [ ] 起動確認
+* [x] Next.jsプロジェクト作成
+* [x] TypeScript設定
+* [x] ESLint設定
+* [x] 起動確認
 
 完了条件：
 
@@ -96,10 +96,10 @@ shiropro-ai/
 
 ## 2-1 FastAPI
 
-* [ ] FastAPIプロジェクト作成
-* [ ] `/health`作成
-* [ ] 起動確認
-* [ ] CORS設定
+* [x] FastAPIプロジェクト作成
+* [x] `/health`作成
+* [x] 起動確認
+* [x] CORS設定
 
 完了条件：
 
