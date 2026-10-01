@@ -40,12 +40,12 @@ Frontendは `NEXT_PUBLIC_API_BASE_URL` を使ってBackendの `/health` に接�
 
 ### Azure OpenAI 設定
 
-`backend/app/services/azure_openai.py` にAzure OpenAIクライアントを用意しています。利用する場合はAzure上でリソースとモデルdeploymentを準備し、`.env.example` の値をローカル専用の `.env` に設定してからBackendを起動してください。`.env` はGitに追加しないでください。
+`backend/app/services/azure_openai.py` にAzure OpenAIクライアントを用意しています。`.env.example` は設定項目の見本です。Azureを使うときは、このファイルを `.env` にコピーし、`xxx` の値をAzure Portalに表示される実際の値へ置き換えてください。API versionも利用するAzureリソースでサポートされる値を指定してください。`.env` は自分のPCだけに保存し、GitHubへcommitしないでください。
 
-- `AZURE_OPENAI_ENDPOINT`: Azure OpenAIリソースのHTTPS endpoint
-- `AZURE_OPENAI_DEPLOYMENT`: 作成済みモデルdeployment名
-- `AZURE_OPENAI_API_VERSION`: リソースで利用するAPI version
-- `AZURE_OPENAI_API_KEY`: Azure portalから取得したキー
+- `AZURE_OPENAI_ENDPOINT`: Azure OpenAIリソースのHTTPS endpoint（例: `https://xxx.openai.azure.com/`）
+- `AZURE_OPENAI_DEPLOYMENT`: 作成済みモデルdeployment名（例: `xxx`）
+- `AZURE_OPENAI_API_VERSION`: リソースで利用するAPI version（例は見本。実際にサポートされる版を確認）
+- `AZURE_OPENAI_API_KEY`: Azure Portalから取得したキー（例の `xxx` を実キーへ置き換える）
 - `AZURE_OPENAI_TIMEOUT_SECONDS`: リクエストtimeout（既定値30秒）
 
 `.env` の値は、Backend起動前に実行環境へexportしてください。例えばbashでは `set -a; source .env; set +a` を実行後、Uvicornを起動します。Azureリソース・deployment・有効な認証情報がない状態では、実接続は確認できません。
