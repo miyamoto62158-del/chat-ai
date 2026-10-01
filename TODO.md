@@ -142,15 +142,17 @@ Request例：
 
 秘密情報はコードに書かない。
 
+接続先のAzureリソース・deployment・APIキーは未提供のため、実環境の準備と接続確認は未完了。環境変数の設定方法はREADME.mdを参照。
+
 ---
 
 ## 3-2 LLM接続
 
-* [ ] Azure OpenAI client作成
-* [ ] Chat APIから呼び出す
-* [ ] エラー処理
-* [ ] Timeout処理
-* [ ] ログ確認
+* [x] Azure OpenAI client作成
+* [ ] Chat APIから呼び出す（Azure AI SearchとのRAG統合後に実施）
+* [x] エラー処理
+* [x] Timeout処理
+* [x] ログ確認
 
 完了条件：
 

@@ -120,6 +120,17 @@ def test_service_rejects_empty_sdk_answer() -> None:
         service.generate_grounded_answer("質問", "根拠")
 
 
+def test_service_rejects_response_without_choices() -> None:
+    client = Mock()
+    client.chat.completions.create.return_value.choices = []
+    service = AzureOpenAIService(
+        AzureOpenAISettings.from_environment(VALID_ENVIRONMENT), client=client
+    )
+
+    with pytest.raises(AzureOpenAIRequestError, match="回答を取得"):
+        service.generate_grounded_answer("質問", "根拠")
+
+
 def test_service_configures_sdk_timeout_and_retries() -> None:
     settings = AzureOpenAISettings.from_environment(
         {**VALID_ENVIRONMENT, "AZURE_OPENAI_TIMEOUT_SECONDS": "12"}

@@ -126,6 +126,10 @@ class AzureOpenAIService:
                 "Azure OpenAIへのリクエストに失敗しました"
             ) from error
 
+        if not response.choices:
+            raise AzureOpenAIRequestError(
+                "Azure OpenAIから回答を取得できませんでした"
+            )
         answer = response.choices[0].message.content
         if not answer or not answer.strip():
             raise AzureOpenAIRequestError(

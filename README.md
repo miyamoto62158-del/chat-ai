@@ -38,9 +38,21 @@ npm run dev
 
 Frontendは `NEXT_PUBLIC_API_BASE_URL` を使ってBackendの `/health` に接続します。未設定時は `http://localhost:8000` を使用します。Backendの許可Originは `BACKEND_CORS_ORIGINS` で設定でき、未設定時は `http://localhost:3000` です。ローカル設定の例は `.env.example` にあります。
 
+### Azure OpenAI 設定
+
+`backend/app/services/azure_openai.py` にAzure OpenAIクライアントを用意しています。利用する場合はAzure上でリソースとモデルdeploymentを準備し、`.env.example` の値をローカル専用の `.env` に設定してからBackendを起動してください。`.env` はGitに追加しないでください。
+
+- `AZURE_OPENAI_ENDPOINT`: Azure OpenAIリソースのHTTPS endpoint
+- `AZURE_OPENAI_DEPLOYMENT`: 作成済みモデルdeployment名
+- `AZURE_OPENAI_API_VERSION`: リソースで利用するAPI version
+- `AZURE_OPENAI_API_KEY`: Azure portalから取得したキー
+- `AZURE_OPENAI_TIMEOUT_SECONDS`: リクエストtimeout（既定値30秒）
+
+`.env` の値は、Backend起動前に実行環境へexportしてください。例えばbashでは `set -a; source .env; set +a` を実行後、Uvicornを起動します。Azureリソース・deployment・有効な認証情報がない状態では、実接続は確認できません。
+
 ### Chat API
 
-`POST http://localhost:8000/api/chat` に `{"message":"質問文"}` を送信すると、`answer` と `sources` を返します。質問は1〜4000文字です。現時点ではAPI接続を確認するデモ応答で、Azure AI SearchやAzure OpenAIによる検索・生成は行いません。APIドキュメントは <http://localhost:8000/docs> で確認できます。
+`POST http://localhost:8000/api/chat` に `{"message":"質問文"}` を送信すると、`answer` と `sources` を返します。質問は1〜4000文字です。現在のChat APIはデモ応答のままで、Azure AI Searchとの検索統合が完了するまではAzure OpenAIを単独で呼び出しません。これは検索根拠なしで攻略情報を断定しないためです。APIドキュメントは <http://localhost:8000/docs> で確認できます。
 
 Backendのテストは仮想環境で以下を実行します。
 
