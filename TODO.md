@@ -79,12 +79,12 @@ shiropro-ai/
 
 ## 1-2 Chat UI
 
-* [ ] チャット画面作成
-* [ ] ユーザー入力欄
-* [ ] 送信ボタン
-* [ ] AI回答表示
-* [ ] Loading表示
-* [ ] Error表示
+* [x] チャット画面作成
+* [x] ユーザー入力欄
+* [x] 送信ボタン
+* [x] AI回答表示
+* [x] Loading表示
+* [x] Error表示
 
 完了条件：
 
@@ -123,11 +123,11 @@ Request例：
 }
 ```
 
-* [ ] Request schema
-* [ ] Response schema
-* [ ] API実装
-* [ ] エラー処理
-* [ ] API test
+* [x] Request schema
+* [x] Response schema
+* [x] API実装
+* [x] エラー処理
+* [x] API test
 
 ---
 
