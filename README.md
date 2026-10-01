@@ -38,6 +38,17 @@ npm run dev
 
 Frontendは `NEXT_PUBLIC_API_BASE_URL` を使ってBackendの `/health` に接続します。未設定時は `http://localhost:8000` を使用します。Backendの許可Originは `BACKEND_CORS_ORIGINS` で設定でき、未設定時は `http://localhost:3000` です。ローカル設定の例は `.env.example` にあります。
 
+### Chat API
+
+`POST http://localhost:8000/api/chat` に `{"message":"質問文"}` を送信すると、`answer` と `sources` を返します。現時点ではAPI接続を確認するデモ応答で、Azure AI SearchやAzure OpenAIによる検索・生成は行いません。APIドキュメントは <http://localhost:8000/docs> で確認できます。
+
+Backendのテストは仮想環境で以下を実行します。
+
+```bash
+pip install -r backend/requirements-dev.txt
+python -m pytest
+```
+
 ## ディレクトリ構成
 
 ```text
