@@ -44,7 +44,7 @@ Azure Searchの環境変数が未設定なら、`data/helpdesk_faq.json`に含�
 
 ```bash
 cd frontend
-npm ci
+npm install
 npm run dev
 ```
 
