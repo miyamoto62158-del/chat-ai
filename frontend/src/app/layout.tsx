@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "城プロ攻略チャット",
-  description: "御城プロジェクト：REの攻略情報を根拠付きで回答するチャットアプリ",
+  title: "社内ITヘルプデスクアシスタント",
+  description: "社内IT FAQを検索し、根拠と出典を示して回答するアシスタント",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

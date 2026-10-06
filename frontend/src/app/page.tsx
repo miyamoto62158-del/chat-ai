@@ -94,10 +94,10 @@ export default function Home() {
       <section className={styles.chat}>
         <header className={styles.header}>
           <div>
-            <p className={styles.eyebrow}>SHIROPRO AI</p>
-            <h1>城プロ攻略チャット</h1>
+            <p className={styles.eyebrow}>IT SUPPORT</p>
+            <h1>社内ITヘルプデスクアシスタント</h1>
             <p className={styles.description}>
-              攻略について質問してください。回答には参考情報を表示します。
+              社内ITに関する質問に、FAQを根拠として回答します。
             </p>
           </div>
           <p
@@ -113,7 +113,7 @@ export default function Home() {
         <div className={styles.conversation} role="log" aria-live="polite">
           {messages.length === 0 && (
             <p className={styles.empty}>
-              例：「このステージを攻略するには？」と入力してみてください。
+              例：「VPNに接続できないときは？」と入力してみてください。
             </p>
           )}
           {messages.map((chatMessage, index) => (
@@ -123,7 +123,7 @@ export default function Home() {
               key={`${chatMessage.role}-${index}`}
             >
               <p className={styles.messageLabel}>
-                {chatMessage.role === "user" ? "あなた" : "城プロ攻略チャット"}
+                {chatMessage.role === "user" ? "あなた" : "ITヘルプデスク"}
               </p>
               <p className={styles.messageContent}>{chatMessage.content}</p>
               {chatMessage.sources && chatMessage.sources.length > 0 && (
@@ -156,14 +156,14 @@ export default function Home() {
 
         <form className={styles.form} onSubmit={sendMessage}>
           <label className={styles.inputLabel} htmlFor="chat-message">
-            質問
+            困っていること
           </label>
           <textarea
             id="chat-message"
             name="message"
             value={message}
             onChange={(event) => setMessage(event.target.value)}
-            placeholder="攻略について質問する"
+            placeholder="例：スマートフォンを変えたら認証できなくなりました"
             maxLength={4000}
             rows={3}
             disabled={isLoading}
@@ -181,7 +181,7 @@ export default function Home() {
           )}
         </form>
         <p className={styles.demoNotice}>
-          現在はAPI接続確認用のデモ応答です。攻略情報の検索・AI回答は未接続です。
+          サンプルFAQを使用しています。個人情報、パスワード、認証コードは入力しないでください。
         </p>
       </section>
     </main>
