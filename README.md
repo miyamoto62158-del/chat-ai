@@ -14,7 +14,7 @@
 
 ## ローカルで起動する（Azure不要）
 
-必要なもの: Node.js 20.9以降、npm、Python 3.9以降。
+必要なもの: Node.js 20.9以降、npm、Python 3.10以降。
 
 ### Backend
 

@@ -70,7 +70,10 @@ def _japanese_terms(text: str) -> set[str]:
     terms: set[str] = set()
     for token in re.findall(r"[a-zA-Z0-9]+|[ぁ-んァ-ヶー一-龠々]{2,}", text.lower()):
         if re.fullmatch(r"[ぁ-んァ-ヶー一-龠々]+", token):
-            terms.update(token[index : index + 2] for index in range(len(token) - 1))
+            if len(token) < 3:
+                terms.add(token)
+            else:
+                terms.update(token[index : index + 3] for index in range(len(token) - 2))
         else:
             terms.add(token)
     return terms
