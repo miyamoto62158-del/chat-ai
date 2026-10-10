@@ -26,7 +26,7 @@ origins = [
     if origin.strip()
 ]
 
-app = FastAPI(title="IT Helpdesk Assistant API", version="0.2.0")
+app = FastAPI(title="社内ITヘルプデスクRAGアシスタント API", version="0.2.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,

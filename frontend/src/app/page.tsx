@@ -95,7 +95,7 @@ export default function Home() {
         <header className={styles.header}>
           <div>
             <p className={styles.eyebrow}>IT SUPPORT</p>
-            <h1>社内ITヘルプデスクアシスタント</h1>
+            <h1>社内ITヘルプデスクRAGアシスタント</h1>
             <p className={styles.description}>
               社内ITに関する質問に、FAQを根拠として回答します。
             </p>
