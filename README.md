@@ -1,6 +1,6 @@
 # 社内ITヘルプデスクRAGアシスタント
 
-社内IT FAQや運用手順を検索し、取得した根拠と出典を示して回答するポートフォリオ用RAGアプリです。Next.js、FastAPI、Azure AI Search、Azure OpenAIを使います。
+社内IT FAQや運用手順を検索し、取得した根拠と出典を示して回答するRAGアプリです。Next.js、FastAPI、Azure AI Search、Azure OpenAIを使います。
 
 同梱FAQは架空組織向けに作成したサンプルです。実在企業の規程や手順ではありません。アプリへパスワード、認証コード、個人情報、機密情報を入力しないでください。
 
