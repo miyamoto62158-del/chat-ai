@@ -94,7 +94,7 @@ Frontendは別ターミナルで`cd frontend && npm install && npm run dev`を�
 
 既に`Uploaded 5 FAQ document(s) to index 'helpdesk-faq'.`と表示されている場合、この登録手順は成功済みなので通常は飛ばして構いません。
 
-1. **FAQ登録用のPowerShellウィンドウ**を開き、リポジトリのルートへ移動します。以降のコマンドはこの同じウィンドウで実行します。
+1. **FAQ登録用のPowerShellウィンドウ（\chat-ai）**を開き、リポジトリのルートへ移動します。以降のコマンドはこの同じウィンドウで実行します。
 2. スクリプトがあることを確認します。
 
 ```powershell
@@ -156,7 +156,7 @@ Remove-Variable secureKey
 
 ### 手順B：BackendからAzureを検索する（チャットを使うたび）
 
-1. **Backend起動用のPowerShellウィンドウ**を開き、リポジトリルートへ移動します。手順Aと別のウィンドウの場合は、環境変数を改めて設定します。環境変数はウィンドウ間で共有されません。
+1. **Backend起動用のPowerShellウィンドウ（\chat-ai）**を開き、リポジトリルートへ移動します。手順Aと別のウィンドウの場合は、環境変数を改めて設定します。環境変数はウィンドウ間で共有されません。
 2. 同じBackend用ウィンドウで、Searchエンドポイント、index名、Query keyを設定します。
 
 ```powershell
@@ -184,7 +184,7 @@ uvicorn app.main:app --app-dir backend --reload --port 8000
 
 起動中はこのウィンドウを開いたままにします。`GET /health`が`200 OK`ならBackendは起動していますが、それだけではAzure検索の成功までは確認できません。
 
-5. **さらに別のPowerShellウィンドウ**でFrontendを起動します。リポジトリルートから実行してください。
+5. **さらに別のPowerShellウィンドウ（\chat-ai）**でFrontendを起動します。リポジトリルートから実行してください。
 
 ```powershell
 cd frontend
