@@ -118,7 +118,7 @@ $env:AZURE_SEARCH_ENDPOINT = "https://<Searchサービスのエンドポイン�
 $env:AZURE_SEARCH_INDEX = "helpdesk-faq"
 ```
 
-5. Admin keyを設定します。3行目で入力待ちになります。入力中はキーが画面に表示されません。**その入力待ちにAdmin keyだけを入力してEnter**してください。その後PowerShellの`PS ...>`プロンプトに戻ります。
+5. Admin keyを設定します。その入力待ちにAdmin keyだけを入力してEnterしてください。その後PowerShellの`PS ...>`プロンプトに戻ります。
 
 ```powershell
 $secureKey = Read-Host "Admin keyを入力してEnter" -AsSecureString
