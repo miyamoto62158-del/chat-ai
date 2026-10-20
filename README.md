@@ -85,7 +85,7 @@ Frontendは別ターミナルで`cd frontend && npm install && npm run dev`を�
 
 ### 準備：Azure PortalでSearch情報を確認
 
-1. Azure PortalでSearchリソース（例：`shiropro-chat-dev`）を開きます。
+1. Azure PortalでSearchリソース（例：`chat-dev`）を開きます。
 2. リソースの「概要」に表示されるURLをエンドポイントとして控えます。Portalのデプロイ名（例：`searchservice-...`）やサブスクリプションIDではありません。
 3. リソースの「キー」画面で、FAQ登録用のプライマリまたはセカンダリAdmin keyと、検索用のQuery keyを確認します。Query keyがなければ作成します。
 4. Admin keyはパスワード同様に扱います。通常のチャット検索ではQuery keyを使ってください。
