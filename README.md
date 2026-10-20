@@ -92,7 +92,13 @@ Frontendは別ターミナルで`cd frontend && npm install && npm run dev`を�
 
 ### 手順A：FAQをAzureへ登録（初回、またはFAQ更新時）
 
-既に`Uploaded 5 FAQ document(s) to index 'helpdesk-faq'.`と表示されている場合、この登録手順は成功済みなので通常は飛ばして構いません。
+`Uploaded 5 FAQ document(s) to index 'helpdesk-faq'.`は、手順Aの最後に実行する次のコマンドが成功すると表示されます。
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\index_helpdesk_faq.py
+```
+
+この表示が既に出ている場合、FAQ登録は成功済みなので通常はこの手順を飛ばして構いません。
 
 1. **FAQ登録用のPowerShellウィンドウ**を開き、リポジトリのルートへ移動します。以降のコマンドはこの同じウィンドウで実行します。
 2. スクリプトがあることを確認します。
