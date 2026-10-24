@@ -39,6 +39,7 @@
 - [ ] Docker開発環境を整備
 - [ ] GitHub ActionsでBackend test、Frontend lint/buildを実行
 - [ ] ポートフォリオ用README、画面例、構成図を整備
+- [ ] Azure Static Web Apps Free / App Service F1へ公開し、公開URLから動作確認
 
 ## Data and Safety
 

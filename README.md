@@ -32,7 +32,7 @@ Azure OpenAIは任意です。設定されている場合だけ、検索で見�
 | インデックス | 検索対象FAQを格納する場所。このアプリでは`helpdesk-faq`です。 |
 | Admin key（管理者キー） | インデックスの作成・更新やFAQ登録に使う強い権限のキーです。アプリの通常検索には使いません。 |
 | Query key | FAQの検索だけに使うキーです。Backendの実行時に設定します。管理者キーとは別です。 |
-| Backend | FastAPIで動くサーバー。ここでは自分のPC上で起動し、Azure AI Searchへ検索を依頼します。 |
+| Backend | FastAPIで動くサーバー。ローカル開発では自分のPC上で起動し、公開手順ではAzure App Serviceへ配置します。Azure AI Searchを設定するとFAQ検索を依頼します。 |
 | Frontend | ブラウザーに表示されるチャット画面です。 |
 | PowerShellの環境変数 | `$env:名前 = "値"`で設定する値です。設定したPowerShellウィンドウと、そのウィンドウから起動するプロセスで使えます。別ウィンドウには自動で引き継がれません。 |
 
@@ -274,14 +274,15 @@ Next.jsは静的ファイルとしてビルドします。チャット画面は�
 3. **発行**は`コード`、**ランタイムスタック**はPython（リポジトリでサポートするバージョン）、**オペレーティングシステム**は`Linux`を選びます。
 4. **App Service プラン**の価格プランで`Free F1`を選択します。`Basic`などの有料プランになっていないことを確認してから作成します。
 5. Webアプリ作成後、**デプロイセンター**でGitHubを選び、アカウント・このリポジトリ・デプロイするブランチを指定してGitHub Actionsを設定します。Azureが作成したworkflowを確認し、リポジトリの`.github/workflows/`に保存してcommitします。以降、そのブランチへのpushでデプロイされます。
-6. このリポジトリのルートにある`requirements.txt`は、`backend/requirements.txt`を参照します。GitHub Actionsのworkflowでリポジトリルート全体をデプロイする設定にしてください。Frontendだけ、または`backend/`フォルダーだけをデプロイするとFAQや依存関係を読み込めません。
-7. Webアプリの **設定** → **構成** → **一般設定** にある起動コマンドへ、次を設定して保存します。
+6. Webアプリの **設定** → **環境変数**（または**構成** → **アプリケーション設定**）に`SCM_DO_BUILD_DURING_DEPLOYMENT`を`true`として追加し、保存します。これにより、デプロイ時にAzureが依存関係をビルドします。
+7. このリポジトリのルートにある`requirements.txt`は、`backend/requirements.txt`を参照します。GitHub Actionsのworkflowでリポジトリルート全体をデプロイする設定にしてください。Frontendだけ、または`backend/`フォルダーだけをデプロイするとFAQや依存関係を読み込めません。
+8. Webアプリの **設定** → **構成** → **一般設定** にある起動コマンドへ、次を設定して保存します。
 
    ```text
    python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port 8000
    ```
 
-8. **概要**に表示されるURLを控えます。通常は`https://<Webアプリ名>.azurewebsites.net`です。ブラウザーで`https://<Webアプリ名>.azurewebsites.net/health`を開き、`{"status":"ok"}`が返ることを確認します。GitHub Actionsのデプロイ完了まで数分かかる場合があります。
+9. **概要**に表示されるURLを控えます。通常は`https://<Webアプリ名>.azurewebsites.net`です。ブラウザーで`https://<Webアプリ名>.azurewebsites.net/health`を開き、`{"status":"ok"}`が返ることを確認します。GitHub Actionsのデプロイ完了まで数分かかる場合があります。
 
 ### 3. FrontendをAzure Static Web Apps Freeへ公開
 
@@ -291,7 +292,7 @@ Next.jsは静的ファイルとしてビルドします。チャット画面は�
 
    | 項目 | 設定 |
    |---|---|
-   | Build Presets | Next.js |
+   | Build Presets | Custom |
    | App location | `frontend` |
    | API location | 空欄 |
    | Output location | `out` |
