@@ -231,6 +231,103 @@ npm run dev
 
 Azure AI Searchで検索が成功した後に設定します。モデルの利用条件や料金をAzure Portalで確認してください。BackendにはAzure OpenAIのEndpoint、Deployment名、対応するAPI version、API keyが必要です。設定が一部だけだとAPIエラーになるため、利用する場合は必要な値をすべて設定します。検索結果がない場合はAzure OpenAIを呼び出しません。API keyはコード、チャット、GitHubへ貼らないでください。
 
+## Azureの無料枠で公開する（ポートフォリオ用）
+
+この手順では、Frontendを **Azure Static Web Apps Free**、Backendを **Azure App Service Free（F1）** に公開します。個人のポートフォリオ向けの構成で、無料プランには性能・使用量の制限があり、常時稼働や本番運用は保証されません。Azureのプランや料金は変更されることがあるため、作成画面と公式の料金ページを必ず確認してください。
+
+```text
+ブラウザー
+  └─ Azure Static Web Apps Free（Next.jsの静的ファイル）
+       └─ HTTPSでAzure App Service F1（FastAPI）へ接続
+            └─ FAQ検索（Azure AI Searchを設定しない場合は同梱FAQ）
+```
+
+Next.jsは静的ファイルとしてビルドします。チャット画面はブラウザーからBackend APIを呼び出すため、この構成で利用できます。BackendはGitHubリポジトリ全体をデプロイします。同梱FAQをBackendが参照するため、`backend/`だけを切り出してデプロイしないでください。
+
+### 料金と無料枠について
+
+- Azure Static Web AppsのFreeプランとApp ServiceのF1プランを選びます。作成時に必ず料金が`Free`であることを確認してください。
+- 無料プランは共有リソースで、利用量やCPUなどの制限があります。App Serviceが制限に達すると応答しないことがあります。アイドル時の起動待ちや停止も含め、24時間の稼働やSLAは期待できません。
+- Azure AI Searchを利用する場合は、利用可能ならF0 Freeを選べます。F0は容量・機能に制限があり、Azureサブスクリプションごとの提供条件もあります。Portalで選べない場合や有料SKUしか選べない場合は作成を中止し、料金を確認してください。
+- Azure OpenAIはこの無料公開手順では設定しません。利用には料金が発生する場合があります。無料枠だけで始める場合、検索結果からFAQの回答を返す動作を確認してください。
+- Azureアカウントやサブスクリプションによっては支払方法の登録が求められます。予算アラートを設定しても、アラートは課金を自動停止しません。不要なリソースは削除してください。
+
+料金・制限の最新情報：
+
+- [Azure Static Web Apps のプラン](https://learn.microsoft.com/azure/static-web-apps/plans)
+- [Azure Static Web Apps のクォータ](https://learn.microsoft.com/azure/static-web-apps/quotas)
+- [Azure App Service のプラン](https://learn.microsoft.com/azure/app-service/overview-hosting-plans)
+- [Azure App Service のクォータとメトリック](https://learn.microsoft.com/azure/app-service/web-sites-monitor)
+- [Azure AI Search を無料で試す](https://learn.microsoft.com/azure/search/search-try-for-free)
+- [Azure 料金計算ツール](https://azure.microsoft.com/pricing/calculator/)
+
+### 1. 公開前の準備
+
+1. このリポジトリの変更をGitHubへpushします。
+2. GitHubにサインインできることを確認します。Azure PortalからGitHubリポジトリへのアクセス許可を求められます。
+3. 同梱FAQは架空のサンプルのままにします。実在組織の情報、個人情報、パスワード、認証コードを公開しないでください。
+
+### 2. BackendをAzure App Service F1へ公開
+
+1. [Azure Portal](https://portal.azure.com/)で **App Services** を開き、**作成** → **Webアプリ**を選びます。**Static Web Appではありません**。
+2. リソースグループを作成または選択し、Webアプリ名を入力します。名前は全世界で一意である必要があり、後でBackend URLの一部になります。
+3. **発行**は`コード`、**ランタイムスタック**はPython（リポジトリでサポートするバージョン）、**オペレーティングシステム**は`Linux`を選びます。
+4. **App Service プラン**の価格プランで`Free F1`を選択します。`Basic`などの有料プランになっていないことを確認してから作成します。
+5. Webアプリ作成後、**デプロイセンター**でGitHubを選び、アカウント・このリポジトリ・デプロイするブランチを指定してGitHub Actionsを設定します。Azureが作成したworkflowを確認し、リポジトリの`.github/workflows/`に保存してcommitします。以降、そのブランチへのpushでデプロイされます。
+6. このリポジトリのルートにある`requirements.txt`は、`backend/requirements.txt`を参照します。GitHub Actionsのworkflowでリポジトリルート全体をデプロイする設定にしてください。Frontendだけ、または`backend/`フォルダーだけをデプロイするとFAQや依存関係を読み込めません。
+7. Webアプリの **設定** → **構成** → **一般設定** にある起動コマンドへ、次を設定して保存します。
+
+   ```text
+   python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port 8000
+   ```
+
+8. **概要**に表示されるURLを控えます。通常は`https://<Webアプリ名>.azurewebsites.net`です。ブラウザーで`https://<Webアプリ名>.azurewebsites.net/health`を開き、`{"status":"ok"}`が返ることを確認します。GitHub Actionsのデプロイ完了まで数分かかる場合があります。
+
+### 3. FrontendをAzure Static Web Apps Freeへ公開
+
+1. Azure Portalで **Static Web Apps** を開き、作成します。ホスティングプランは`Free`、ソースは`GitHub`を選びます。
+2. GitHubアカウント、このリポジトリ、Backendと同じデプロイブランチを選びます。
+3. ビルド設定を次のようにします。
+
+   | 項目 | 設定 |
+   |---|---|
+   | Build Presets | Next.js |
+   | App location | `frontend` |
+   | API location | 空欄 |
+   | Output location | `out` |
+
+   `frontend/next.config.ts`の`output: "export"`により、`npm run build`が静的ファイルを`frontend/out`へ出力します。Next.jsのサーバー機能やAPI Routesはこの公開構成では使いません。
+
+4. 作成後、Azureがリポジトリに追加した`.github/workflows/azure-static-web-apps-....yml`を開き、`Build And Deploy`ステップに以下の環境変数を追加します。`<Webアプリ名>`は手順2で作成したApp Serviceの名前です。
+
+   ```yaml
+   env:
+     NEXT_PUBLIC_API_BASE_URL: https://<Webアプリ名>.azurewebsites.net
+   ```
+
+   `env:`はその`Build And Deploy`ステップの項目として、`uses:`と同じインデントに置きます。このURLはブラウザーに公開される値で、APIキーなどの秘密情報ではありません。追加後workflowをcommit/pushし、GitHub Actionsの実行が成功するまで待ちます。
+
+5. Static Web Appの **概要**に表示されるURLを開きます。通常は`https://<アプリ名>.azurestaticapps.net`です。このFrontend URLを控えます。
+
+### 4. BackendにFrontendからの接続を許可
+
+1. App Serviceの **設定** → **環境変数**（または**構成** → **アプリケーション設定**）を開き、次の値を追加します。
+
+   | 名前 | 値 |
+   |---|---|
+   | `BACKEND_CORS_ORIGINS` | Static Web AppのURL（例：`https://<アプリ名>.azurestaticapps.net`） |
+
+   URLの末尾に`/`を付けず、Frontendの実際のURLを指定します。プレビュー環境も使う場合は、必要なURLをカンマ区切りで追加します。`*`ですべての接続元を許可しないでください。
+
+2. **保存**後、App Serviceを再起動します。Searchを使わず同梱FAQで試す場合、`AZURE_SEARCH_*`設定は追加しません。Azure AI Searchを使用する場合だけ、既存の「Azure AI Searchを使う」手順に従い、Query keyをアプリ設定へ追加します。Admin keyは設定しないでください。
+3. ブラウザーでStatic Web Appを再読み込みし、Backend接続済みの表示と、FAQに関する質問への回答・出典を確認します。最初のアクセスではBackendの起動を待つことがあります。
+
+### 5. 公開を更新・終了する
+
+- 選択したGitHubブランチへpushすると、GitHub Actionsが各アプリを再ビルド・再デプロイします。Frontendの接続先を変えた場合は、Static Web Appsのworkflowにも新しい`NEXT_PUBLIC_API_BASE_URL`を設定して再デプロイします。
+- 公開を終了する場合は、Azure PortalでStatic Web AppとApp Serviceをそれぞれ削除します。Azure AI SearchやAzure OpenAIを作成していた場合は、それらも別途確認して不要なら削除します。
+- デプロイや接続に失敗した場合は、各リソースの**デプロイセンター**、GitHub Actionsの実行ログ、App Serviceのログストリームを確認します。Frontendが接続できない場合は、API URL、`BACKEND_CORS_ORIGINS`、両方のデプロイ状態を再確認します。
+
 ## Chat APIの形式
 
 `POST http://localhost:8000/api/chat`
